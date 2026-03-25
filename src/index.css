@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary-gold: #D4A853;
+  --color-primary-dark-gold: #B8912E;
+  --color-secondary-navy: #1A1A2E;
+  --color-deep-blue: #16213E;
+  --color-midnight-blue: #0F3460;
+  --color-spice-red: #E74C3C;
+  --color-deep-red: #C0392B;
+  --color-rich-black: #0A0A0A;
+  --color-charcoal: #1C1C1C;
+  --color-dark-surface: #141414;
+  --color-warm-cream: #FFF8F0;
+  --color-off-white: #F5F5F5;
+  --color-muted-gold: #D4A85333;
+  --color-success-green: #27AE60;
+  --color-warning-orange: #F39C12;
+
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+  --font-accent: "Dancing Script", cursive;
+
+  --shadow-card: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-card-hover: 0 12px 48px rgba(0, 0, 0, 0.5);
+  --shadow-gold-glow: 0 0 30px rgba(212, 168, 83, 0.3);
+  --shadow-button-glow: 0 0 20px rgba(212, 168, 83, 0.4);
+  --shadow-cta-red-glow: 0 0 20px rgba(231, 76, 60, 0.4);
+
+  --background-image-hero-gradient: linear-gradient(135deg, #1A1A2E 0%, #16213E 50%, #0F3460 100%);
+  --background-image-gold-gradient: linear-gradient(135deg, #D4A853 0%, #F0C775 50%, #D4A853 100%);
+  --background-image-cta-gradient: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+  --background-image-card-gradient: linear-gradient(180deg, #1C1C1C 0%, #141414 100%);
+  --background-image-overlay-gradient: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.85) 100%);
+}
+
+@layer base {
+  body {
+    @apply bg-rich-black text-off-white font-sans antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gold-gradient;
+  }
+  
+  .hero-headline-gradient {
+    background: linear-gradient(90deg, #D4A853 0%, #F4D03F 40%, #D4A853 80%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease-in-out infinite;
+    font-style: italic;
+  }
+
+  .hero-underline {
+    stroke: #D4A853;
+    stroke-width: 3;
+    fill: none;
+    stroke-dasharray: 200;
+    stroke-dashoffset: 200;
+    animation: draw-underline 0.8s ease forwards;
+    animation-delay: 1.6s;
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% { background-position: 0% center; }
+  50% { background-position: 200% center; }
+}
+
+@keyframes draw-underline {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes hero-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+}
+
+@keyframes rotate-halo {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes steam-rise {
+  0% { transform: translateY(0) scaleX(1); opacity: 0.15; }
+  50% { transform: translateY(-40px) scaleX(1.5); opacity: 0.05; }
+  100% { transform: translateY(-80px) scaleX(2); opacity: 0; }
+}
+
+@keyframes particle-float {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); opacity: var(--opacity); }
+  25% { transform: translate(var(--x1), var(--y1)) rotate(90deg); }
+  50% { transform: translate(var(--x2), var(--y2)) rotate(180deg); opacity: calc(var(--opacity) * 0.5); }
+  75% { transform: translate(var(--x3), var(--y3)) rotate(270deg); }
+}
+
+@keyframes scroll-bounce {
+  0%, 100% { transform: translate(-50%, 0); }
+  50% { transform: translate(-50%, 8px); }
+}
